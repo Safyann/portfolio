@@ -16,7 +16,6 @@ export const SITE = {
   githubHandle: 'Safyann',
   // Поля со значением null на сайте не показываются.
   // Путь от корня: относительный 'resume.pdf' на страницах кейсов указывал бы на /cases/<slug>/resume.pdf.
-  // Файл — public/resume.pdf; пока его нет, кнопки «Резюме (PDF)» ведут на 404.
   resumeUrl: '/resume.pdf' as string | null,
   email: 'alena_safyanniko@mail.ru' as string | null,
   hhUrl: 'https://ekaterinburg.hh.ru/resume/99c0ccd7ff024c040c0039ed1f706f48774575' as string | null,
@@ -31,9 +30,8 @@ export const SITE = {
 // Статус поиска работы. updatedAt — дата последней проверки статуса, показывается рядом с ним.
 export const AVAILABILITY = {
   isOpen: true,
-  updatedAt: '2026-10-30',
-  // TODO(safyann): когда готова выйти — например, «через 2 недели после оффера»; null — строка скрыта.
-  startDate: null as string | null,
+  updatedAt: '2026-11-24',
+  startDate: 'по договорённости' as string | null,
 } as const;
 
 // Общие поля Open Graph. Next.js не сливает openGraph страницы с openGraph layout,
