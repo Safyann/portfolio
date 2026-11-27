@@ -38,9 +38,9 @@ const PRINCIPLES: readonly Principle[] = [
   },
 ];
 
-export function Approach() {
+export function Approach({ title = 'Как я работаю' }: { title?: string } = {}) {
   return (
-    <Section id="approach" title="Как я работаю">
+    <Section id="approach" title={title}>
       <ul className={styles.grid}>
         {PRINCIPLES.map((principle) => (
           <li key={principle.title} className="reveal" suppressHydrationWarning>

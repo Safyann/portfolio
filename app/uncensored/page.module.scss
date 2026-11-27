@@ -1,0 +1,72 @@
+.edition > section + section {
+  border-top: 1px solid var(--color-border);
+
+  h2 {
+    font-size: clamp(30px, 5vw, 64px);
+    line-height: 1.05;
+  }
+}
+
+.hero {
+  padding-block: var(--space-5) var(--space-8);
+}
+
+.poster {
+  display: grid;
+  gap: var(--space-4);
+  padding: clamp(var(--space-4), 5vw, var(--space-8));
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.title {
+  font-size: clamp(32px, 9vw, 132px);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.07em;
+  text-transform: uppercase;
+}
+
+.byline {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: var(--fs-small);
+  font-weight: 500;
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-6);
+  margin-top: var(--space-6);
+
+  @media (min-width: 960px) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-8);
+    margin-top: var(--space-7);
+  }
+}
+
+.intro {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 52ch;
+}
+
+.lead {
+  font-size: clamp(24px, 3.5vw, 40px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.demo {
+  min-width: 0;
+  outline: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+}

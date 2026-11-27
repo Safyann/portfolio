@@ -30,13 +30,9 @@ function getContacts(): ContactItem[] {
   return contacts;
 }
 
-export function Contacts() {
+export function Contacts({ title = 'Контакты' }: { title?: string } = {}) {
   return (
-    <Section
-      id="contacts"
-      title="Контакты"
-      lead={`Ищу позицию ${SITE.role} в продуктовой команде. ${SITE.workFormat}.`}
-    >
+    <Section id="contacts" title={title} lead={`Ищу позицию ${SITE.role} в продуктовой команде. ${SITE.workFormat}.`}>
       <ul className={styles.list}>
         {getContacts().map((contact) => (
           <li key={contact.name} className={`${styles.item} reveal`} suppressHydrationWarning>

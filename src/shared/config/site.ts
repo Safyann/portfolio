@@ -52,6 +52,8 @@ export const OPEN_GRAPH_BASE = {
   images: [{ ...OG_IMAGE }],
 };
 
+export const UNCENSORED_PATH = '/uncensored/';
+
 export const NAV_ITEMS = [
   { href: '/#cases', label: 'Кейсы' },
   { href: '/demo/', label: 'Демо' },
