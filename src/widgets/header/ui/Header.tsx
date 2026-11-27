@@ -30,7 +30,7 @@ export function Header() {
         </Link>
         <nav className={styles.editions} aria-label="Версия портфолио">
           <Link href="/" className={styles.edition} aria-current={isUncensored ? undefined : 'true'}>
-            Классика
+            Вежливо
           </Link>
           <Link
             href={UNCENSORED_PATH}

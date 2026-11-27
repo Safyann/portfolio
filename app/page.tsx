@@ -1,13 +1,8 @@
 import type { Metadata } from 'next';
 
 import { OPEN_GRAPH_BASE, SITE } from '@/shared/config';
-import { Approach } from '@/widgets/approach';
-import { FeaturedCases } from '@/widgets/cases-list';
-import { Contacts } from '@/widgets/contacts';
-import { Hero } from '@/widgets/hero';
-import { SideProjects } from '@/widgets/side-projects';
-import { Summary } from '@/widgets/summary';
-import { TechStack } from '@/widgets/tech-stack';
+
+import { PortfolioHome } from './_portfolio/PortfolioHome';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
@@ -41,13 +36,7 @@ export default function HomePage() {
         // Данные статические, из конфига сайта; экранируем «<», чтобы строка не могла закрыть тег script.
         dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_JSON_LD).replace(/</g, '\\u003c') }}
       />
-      <Hero />
-      <Summary />
-      <FeaturedCases />
-      <SideProjects />
-      <Approach />
-      <TechStack />
-      <Contacts />
+      <PortfolioHome />
     </>
   );
 }

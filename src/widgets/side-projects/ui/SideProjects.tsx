@@ -4,14 +4,12 @@ import { ChipList, Section } from '@/shared/ui';
 import styles from './SideProjects.module.scss';
 
 // Список строк, а не сетка карточек: композиция отличается от кейсов выше.
-export function SideProjects() {
+export function SideProjects({
+  title = 'Другие проекты',
+  lead = 'Проекты, в которых я работала в составе команды.',
+}: { title?: string; lead?: string } = {}) {
   return (
-    <Section
-      id="projects"
-      title="Другие проекты"
-      tone="surface"
-      lead="Проекты, в которых я работала в составе команды."
-    >
+    <Section id="projects" title={title} lead={lead} tone="surface">
       <ul className={styles.list}>
         {SIDE_PROJECTS.map((project) => (
           <li key={project.name} className={`${styles.row} reveal`} suppressHydrationWarning>

@@ -13,9 +13,9 @@ const STACK_GROUPS = [
   { label: 'Инфраструктура', items: ['Webpack', 'Git', 'GitLab CI/CD', 'Kubernetes / ArgoCD'] },
 ] as const;
 
-export function TechStack() {
+export function TechStack({ title = 'Стек' }: { title?: string } = {}) {
   return (
-    <Section id="stack" title="Стек">
+    <Section id="stack" title={title}>
       <div className={styles.groups}>
         {STACK_GROUPS.map((group) => (
           <div key={group.label} className={`${styles.group} reveal`} suppressHydrationWarning>

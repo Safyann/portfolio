@@ -7,7 +7,7 @@ const dateFormatter = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 
 
 // Всё, что рекрутер проверяет в первые 30 секунд, — одним блоком над кейсами.
 // Значение крупно, пояснение под ним: подпись над значением читалась бы как надзаголовок.
-export function Summary() {
+export function Summary({ title = 'Коротко' }: { title?: string } = {}) {
   const updatedAt = dateFormatter.format(new Date(AVAILABILITY.updatedAt));
   const statusNote = AVAILABILITY.startDate
     ? `Выход: ${AVAILABILITY.startDate}. Обновлено ${updatedAt}`
@@ -21,7 +21,7 @@ export function Summary() {
   ];
 
   return (
-    <Section id="summary" title="Коротко">
+    <Section id="summary" title={title}>
       <ul className={styles.facts}>
         {facts.map((fact) => (
           <li key={fact.value} className={`${styles.fact} reveal`} suppressHydrationWarning>
