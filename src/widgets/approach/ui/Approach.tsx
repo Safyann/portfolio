@@ -87,6 +87,28 @@ export function Approach({ uncensored = false }: { uncensored?: boolean }) {
           );
         })}
       </ul>
+      <section className={styles.reviewExample} aria-labelledby="mentoring-example-title">
+        <h3 id="mentoring-example-title" className={styles.title}>
+          Пример ревью в HTML Academy
+        </h3>
+        <p>
+          В учебном проекте «Глейси» список популярных товаров был однострочным flex-контейнером. На ревью я предложила
+          разрешить перенос карточек, чтобы они могли занять следующую строку, если не помещаются. В итоговой версии
+          автор добавил <code>flex-wrap: wrap</code> для этого списка.
+        </p>
+        <a
+          className={styles.link}
+          href="https://github.com/htmlacademy-htmlcss/2217509-gllacy-35/pull/5#discussion_r1019302088"
+        >
+          Комментарий на ревью <span aria-hidden="true">↗</span>
+        </a>
+        <a
+          className={styles.link}
+          href="https://github.com/htmlacademy-htmlcss/2217509-gllacy-35/blob/301f82ac22e8e6f8b8d8acd9a31b8d704c6971ed/styles/styles.css"
+        >
+          CSS после слияния <span aria-hidden="true">↗</span>
+        </a>
+      </section>
     </Section>
   );
 }

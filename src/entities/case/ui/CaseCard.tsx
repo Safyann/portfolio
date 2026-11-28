@@ -8,10 +8,11 @@ import styles from './CaseCard.module.scss';
 
 type CaseCardProps = {
   caseStudy: CaseStudy;
+  headingLevel?: 'h2' | 'h3';
   uncensored?: boolean;
 };
 
-export function CaseCard({ caseStudy, uncensored = false }: CaseCardProps) {
+export function CaseCard({ caseStudy, headingLevel: Heading = 'h3', uncensored = false }: CaseCardProps) {
   const { slug, client, industry, stack, metric, image } = caseStudy;
   const { title, summary } = uncensored ? caseStudy.uncensored : caseStudy;
   const href = getCasesPath(uncensored, slug);
@@ -19,11 +20,11 @@ export function CaseCard({ caseStudy, uncensored = false }: CaseCardProps) {
   return (
     <article className={`${styles.card} ${image ? styles.withImage : styles.compact} reveal`} suppressHydrationWarning>
       <div className={styles.body}>
-        <h3 className={styles.title}>
+        <Heading className={styles.title}>
           <Link href={href} className={styles.link}>
             {title}
           </Link>
-        </h3>
+        </Heading>
         <p className={styles.meta}>
           {client} · {industry}
         </p>

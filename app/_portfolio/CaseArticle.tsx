@@ -5,6 +5,7 @@ import { getCasesPath } from '@/shared/config';
 import { ButtonLink, ChipList, Container, Screenshot } from '@/shared/ui';
 
 import styles from './CaseArticle.module.scss';
+import { SminexPickerBreakdown, TropaWalkthrough } from './CaseExtras';
 
 type CaseArticleProps = {
   caseStudy: CaseStudy;
@@ -53,6 +54,8 @@ export function CaseArticle({ caseStudy, uncensored = false }: CaseArticleProps)
                 ))}
               </ul>
             </section>
+            {caseStudy.slug === 'sminex' && <SminexPickerBreakdown />}
+            {caseStudy.slug === 'tropa' && <TropaWalkthrough />}
             {caseStudy.url || caseStudy.demo ? (
               <div className={styles.actions}>
                 {caseStudy.url ? (

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function CasesPage() {
   return (
     <Section id="all-cases" title="Все кейсы" headingLevel="h1">
-      <CaseList cases={CASES} />
+      <CaseList cases={CASES} headingLevel="h2" />
     </Section>
   );
 }
