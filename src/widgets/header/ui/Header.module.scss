@@ -77,7 +77,7 @@
   display: none;
 }
 
-// На телефоне полное имя и четыре пункта меню не помещаются в одну строку.
+// На телефоне сокращаем имя, чтобы рядом помещался выбор версии.
 @media (max-width: 559px) {
   .logoFull {
     display: none;
@@ -110,12 +110,6 @@
 
   &:hover {
     color: var(--color-text);
-  }
-}
-
-.hideOnMobile {
-  @media (max-width: 559px) {
-    display: none;
   }
 }
 

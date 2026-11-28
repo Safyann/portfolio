@@ -54,6 +54,11 @@ export const OPEN_GRAPH_BASE = {
 
 export const UNCENSORED_PATH = '/uncensored/';
 
+export function getCasesPath(uncensored = false, slug?: string): string {
+  const base = uncensored ? `${UNCENSORED_PATH}cases/` : '/cases/';
+  return slug ? `${base}${slug}/` : base;
+}
+
 export const NAV_ITEMS = [
   { href: '/#cases', label: 'Кейсы' },
   { href: '/demo/', label: 'Демо' },

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 
+import { getCasesPath } from '@/shared/config';
 import { ChipList, Screenshot } from '@/shared/ui';
 
 import type { CaseStudy } from '../model/types';
@@ -7,11 +8,13 @@ import styles from './CaseCard.module.scss';
 
 type CaseCardProps = {
   caseStudy: CaseStudy;
+  uncensored?: boolean;
 };
 
-export function CaseCard({ caseStudy }: CaseCardProps) {
-  const { slug, client, industry, title, summary, stack, metric, image } = caseStudy;
-  const href = `/cases/${slug}/`;
+export function CaseCard({ caseStudy, uncensored = false }: CaseCardProps) {
+  const { slug, client, industry, stack, metric, image } = caseStudy;
+  const { title, summary } = uncensored ? caseStudy.uncensored : caseStudy;
+  const href = getCasesPath(uncensored, slug);
 
   return (
     <article className={`${styles.card} ${image ? styles.withImage : styles.compact} reveal`} suppressHydrationWarning>

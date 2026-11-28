@@ -4,13 +4,14 @@ import styles from './CaseCard.module.scss';
 
 type CaseListProps = {
   cases: readonly CaseStudy[];
+  uncensored?: boolean;
 };
 
-export function CaseList({ cases }: CaseListProps) {
+export function CaseList({ cases, uncensored = false }: CaseListProps) {
   return (
     <div className={styles.list}>
       {cases.map((caseStudy) => (
-        <CaseCard key={caseStudy.slug} caseStudy={caseStudy} />
+        <CaseCard key={caseStudy.slug} caseStudy={caseStudy} uncensored={uncensored} />
       ))}
     </div>
   );

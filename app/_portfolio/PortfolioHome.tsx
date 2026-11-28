@@ -8,10 +8,11 @@ import { TechStack } from '@/widgets/tech-stack';
 
 export function PortfolioHome({ uncensored = false }: { uncensored?: boolean }) {
   return (
-    <div data-portfolio-edition={uncensored ? 'uncensored' : undefined}>
+    <>
       <Hero uncensored={uncensored} />
       <Summary title={uncensored ? 'Что по опыту' : undefined} />
       <FeaturedCases
+        uncensored={uncensored}
         title={uncensored ? 'Что я успела наворотить' : undefined}
         lead={uncensored ? 'Что за задача, где было до хрена работы и что именно я сделала.' : undefined}
       />
@@ -22,6 +23,6 @@ export function PortfolioHome({ uncensored = false }: { uncensored?: boolean }) 
       <Approach uncensored={uncensored} />
       <TechStack title={uncensored ? 'Чем я всё это делаю' : undefined} />
       <Contacts title={uncensored ? 'Ну что, поговорим?' : undefined} />
-    </div>
+    </>
   );
 }

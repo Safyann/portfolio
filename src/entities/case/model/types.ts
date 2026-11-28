@@ -19,6 +19,7 @@ export type CaseStudy = {
   summary: string;
   stack: readonly string[];
   task: string;
+  uncensored: { title: string; summary: string; task: string };
   contributions: readonly string[];
   isFeatured: boolean;
   metric?: CaseMetric;
